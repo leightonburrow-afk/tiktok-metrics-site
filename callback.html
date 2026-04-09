@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OAuth callback</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    code { word-break: break-all; background: #f4f4f4; padding: 0.2rem 0.4rem; }
+    pre { background: #f4f4f4; padding: 1rem; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>TikTok redirect</h1>
+  <p>If login worked, TikTok sends a <code>code</code> in the URL. Copy it for the token exchange step (or use your script to read it).</p>
+  <p id="err" style="color: crimson;"></p>
+  <pre id="out">Loading…</pre>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      var code = p.get("code");
+      var state = p.get("state");
+      var err = p.get("error");
+      var desc = p.get("error_description");
+      var el = document.getElementById("out");
+      var er = document.getElementById("err");
+      if (err) {
+        er.textContent = "Error: " + err + (desc ? " — " + desc : "");
+        el.textContent = "";
+        return;
+      }
+      if (!code) {
+        el.textContent = "No code in URL. Open this page only after TikTok redirects here.";
+        return;
+      }
+      el.textContent =
+        "code=" + code + "\n" +
+        (state ? "state=" + state + "\n" : "");
+    })();
+  </script>
+</body>
+</html>
